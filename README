@@ -1,0 +1,58 @@
+Prismallet
+==========
+
+A brick-shattering arcade game for the browser. Bounce the light off your
+paddle, chain quick hits for a bigger multiplier, and clear fifteen handmade
+stages. Each stage has three stars: clear it, lose no balls, and reach its
+chain goal. Stars are kept across attempts.
+
+Running it
+----------
+
+It is a static page with no build step and no dependencies. Serve this folder
+with any web server and open index.html.
+
+Controls
+--------
+
+  Mouse   move to steer, click to launch
+  Touch   drag anywhere to steer, lift to launch
+  Keys    Left/Right or A/D to steer, Space to launch,
+          P or Esc to pause, M for sound
+
+Files
+-----
+
+  index.html, style.css   page, screens and layout
+  sandbox-shim.js         storage and history fallbacks for sandboxed frames
+  js/core.js              state machine, random numbers, swept collision
+  js/levels.js            the fifteen stages, drawn as text
+  js/world.js             the simulation, with no page access
+  js/render.js            canvas drawing and effects
+  js/audio.js             synthesized sound and ambient loop
+  js/ads.js               host ad-break messages
+  js/store.js             saved progress
+  js/main.js              screens, input, frame loop
+
+Adding a stage means adding an entry to js/levels.js. The legend is at the top
+of that file.
+
+Credits and licence
+-------------------
+
+Based on the open-source project by Jake Gordon and contributors:
+
+  Source   github.com/jakesgordon/javascript-breakout
+  Commit   eed59e2affa9423b93d2ac8ff93061bb88b33284
+  Licence  MIT, copyright (c) 2011 to 2016 Jake Gordon and contributors
+
+Adapted from it: the state machine, the court, paddle and ball structure, the
+text-based stage format, position-based paddle steering, the speed curve, and
+the approach of sweeping the ball to its nearest intercept.
+
+New here: all fifteen stages, all artwork, all sound, multi-ball, laser and
+wide-paddle drops, spark cores, steel and crystal bricks, combos, stars, rounded
+swept collision, loop prevention, touch controls and the page itself. None of
+the original project's sounds, images, fonts or stage layouts are included.
+
+This version is released under the same MIT licence. See LICENSE.
